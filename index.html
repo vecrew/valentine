@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💘</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("zaqWQ-g3SdcoeD6nH");
+})();
+</script>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.card{
+background:white;
+width:420px;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+button{
+padding:12px 22px;
+margin:8px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+input{
+width:100%;
+padding:12px;
+margin:6px 0;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh);}}
+
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:0;
+animation:fallConf linear forwards;
+}
+@keyframes fallConf{to{transform:translateY(100vh) rotate(720deg);}}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="page active" id="page1">
+<h1 id="openingTitle"></h1>
+<p>I’ve been thinking… maybe today is the right time to ask you something 💭</p>
+<button onclick="nextPage(2)">Continue 💌</button>
+</div>
+
+<div class="page" id="page2">
+<h1>A Little Question 💬</h1>
+<p>Are you okay if I get closer to you… not just as a friend? 🤍</p>
+
+<button onclick="answer('Closer: Maybe…',3)">Maybe…</button>
+<button onclick="answer('Closer: I don’t mind',3)">I don’t mind 🙂</button>
+<button onclick="answer('Closer: Depends on you',3)">Depends on you</button>
+</div>
+
+<div class="page" id="page3">
+<h1>Be Honest With Me 💗</h1>
+<p>Do you feel comfortable when we talk?</p>
+
+<button onclick="answer('Comfort: I think so',4)">I Think So 💘</button>
+<button onclick="answer('Comfort: Like talking to you',4)">Yeah I like talking to you</button>
+<button onclick="answer('Comfort: Slowly',4)">Maybe slowly</button>
+</div>
+
+<div class="page" id="page4">
+<h1>Gift Question 😌</h1>
+<p>If I sent you something… what would you choose?</p>
+
+<button class="runaway" onmouseover="runAway(this)">🌸 Flowers</button>
+<button class="runaway" onmouseover="runAway(this)">🍫 Chocolate</button>
+<button onclick="answer('Gift: Both',5)">💞 Both</button>
+</div>
+
+<div class="page" id="page5">
+<h1>Good Choice 😌💘</h1>
+<p>Maybe we both deserve something sweet.</p>
+<button onclick="nextPage(6)">Continue</button>
+</div>
+
+<div class="page" id="page6">
+<h1>One Last Thing 💭</h1>
+<p>
+If you’d like to receive a Valentine surprise from me,  
+please fill your real address properly ya 🤍  
+<br><br>
+But if you’re not comfortable yet, isi asal juga gapapa kok 🙂
+</p>
+
+<input id="fullname" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number">
+<input id="street" placeholder="Street / House No">
+<input id="district" placeholder="District">
+<input id="city" placeholder="City">
+<input id="province" placeholder="Province">
+<input id="postal" placeholder="Postal Code">
+
+<button onclick="submitAddress()">Send 💌</button>
+</div>
+
+<div class="page" id="page7">
+<h1>Happy Valentine’s Day 💖</h1>
+<p>
+The real gift is knowing you read this…  
+and maybe smiled a little 🤍
+</p>
+</div>
+
+</div>
+
+<script>
+
+const herName="RARARIRUU";
+document.getElementById("openingTitle").innerText=
+"Happy Valentine’s Day, "+herName+" 💖";
+
+/* ====== SIMPAN JAWABAN ====== */
+let responses=[];
+
+function answer(text,next){
+responses.push(text);
+nextPage(next);
+}
+
+function nextPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+}
+
+function runAway(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*260+"px";
+btn.style.top=Math.random()*220+"px";
+}
+
+function submitAddress(){
+
+let data={
+from_name:fullname.value.trim(),
+phone:phone.value.trim(),
+street:street.value.trim(),
+district:district.value.trim(),
+city:city.value.trim(),
+province:province.value.trim(),
+postal:postal.value.trim(),
+answers:responses.join(" | ")
+};
+
+emailjs.send("service_7ar06bh","template_3cltcb8",data)
+.then(()=>nextPage(7))
+.catch(()=>alert("Email gagal kekirim 😭 cek EmailJS"));
+}
+
+function createHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
